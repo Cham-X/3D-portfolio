@@ -7,7 +7,7 @@ function Hero() {
             <div className="hero-glow" />
             <div className="hero-copy w-full mx-auto flex flex-col sm:mt-36 mt-24 c-space gap-5 relative z-10">
                 <p className="eyebrow">Full-stack engineer / product builder</p>
-                <h1 className="hero_tag text-gray_gradient">I build the digital products people rely on.</h1>
+                <h1 className="hero_tag text-gray_gradient">I build digital products people rely on.</h1>
                 <p className="hero-intro max-w-2xl text-slate-300 leading-relaxed">
                     Shamsudeen Zakariyyah is a full-stack engineer creating resilient web platforms, mobile apps, and the APIs behind them.
                 </p>

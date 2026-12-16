@@ -1,5 +1,6 @@
 import { Suspense, useState } from "react";
 import { myProjects } from "../constants"
+import { tagIcons } from "../constants/tagIcons"
 import { Canvas } from "@react-three/fiber";
 import { Center, OrbitControls } from "@react-three/drei";
 import CanvasLoader from "../components/CanvasLoader";
@@ -53,9 +54,10 @@ const Project = () => {
                     <div className="flex items-center justify-between gap-5 flex-wrap">
                         <div className="flex items-center gap-3">
                             {currentProject.tags.map((tag, index) => {
+                                const { Icon, color } = tagIcons[tag.name] ?? {};
                                 return (
                                     <div key={index} className="tech-logo" title={tag.name}>
-                                        {tag.path ? <img src={tag.path} alt={tag.name} /> : <span className="tech-mark">{tag.name.slice(0, 2)}</span>}
+                                        {tag.path ? <img src={tag.path} alt={tag.name} /> : Icon ? <Icon className="w-full h-full" color={color} aria-label={tag.name} /> : <span className="tech-mark">{tag.name.slice(0, 2)}</span>}
                                     </div>
                                 )
                             })}
