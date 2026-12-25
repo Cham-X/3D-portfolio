@@ -34,10 +34,7 @@ const Project = () => {
                     <div className="absolute top-0 right-0">
                         <img src={currentProject.spotlight} alt="spotlight" className="w-full h-96 object-cover rounded-xl" />
                     </div>
-                    <div className="p-3 backdrop-filter backdrop-blur-3xl w-fit rounded-lg" style={currentProject.logoStyle}>
-                        <img src={currentProject.logo} alt="logo" className="w-10 h-10 shadow-sm" />
-                    </div>
-                    <div className="flex flex-col gap-5 text-white-600 my-5">
+                    <div className="flex flex-col gap-5 text-white-600">
                         <p className="project-kicker">0{selectedProjectIndex + 1} / 0{projectCount}</p>
                         <div className="project-title-row">
                             <p className="text-white text-3xl font-semibold animatedText">{currentProject.title}</p>
