@@ -1,8 +1,19 @@
 import Globe from "react-globe.gl"
 import Button from "../components/Button"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+
+// The globe takes pixel dimensions, so derive them from the root font size (280px at 16px).
+const getGlobeSize = () => 17.5 * parseFloat(getComputedStyle(document.documentElement).fontSize)
 
 const About = () => {
+
+    const [globeSize, setGlobeSize] = useState(getGlobeSize)
+
+    useEffect(() => {
+        const handleResize = () => setGlobeSize(getGlobeSize())
+        window.addEventListener('resize', handleResize)
+        return () => window.removeEventListener('resize', handleResize)
+    }, [])
 
     const [hasCopied, setHasCopied] = useState(false)
 
@@ -60,8 +71,8 @@ const About = () => {
                 <div className="about-card globe-card">
                     <div className="globe-wrap">
                             <Globe
-                                height={280}
-                                width={280}
+                                height={globeSize}
+                                width={globeSize}
                                 backgroundColor="rgba(0,0,0,0)"
                                 backgroundImageOpacity={0.5}
                                 showAtmosphere

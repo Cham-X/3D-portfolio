@@ -12,6 +12,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Large screens: everything sized in rem (container, type, spacing) grows with the root font size. */
+@media (min-width: 1800px) and (min-height: 850px) {
+  html { font-size: 112.5%; }
+}
+
+@media (min-width: 2400px) and (min-height: 1150px) {
+  html { font-size: 150%; }
+}
+
+@media (min-width: 3400px) and (min-height: 1700px) {
+  html { font-size: 200%; }
+}
+
 body {
   background:
     linear-gradient(rgba(8, 14, 19, 0.92), rgba(8, 14, 19, 0.92)),
@@ -138,7 +151,7 @@ body {
   }
 
   .grid-label {
-    @apply mb-3 text-[10px] uppercase tracking-[0.2em] text-lime-300;
+    @apply mb-3 text-[0.625rem] uppercase tracking-[0.2em] text-lime-300;
   }
 
   .about-grid {
@@ -159,7 +172,7 @@ body {
   }
 
   .profile-card > div:first-child {
-    height: 310px;
+    height: 19.375rem;
   }
 
   .stack-card,
@@ -177,7 +190,7 @@ body {
 
   .globe-wrap {
     display: flex;
-    min-height: 290px;
+    min-height: 18.125rem;
     justify-content: center;
     align-items: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -230,7 +243,7 @@ body {
   }
 
   .tech-mark {
-    @apply text-[10px] font-bold uppercase tracking-tight text-lime-200;
+    @apply text-[0.625rem] font-bold uppercase tracking-tight text-lime-200;
   }
 
   .client-container {
@@ -290,7 +303,7 @@ body {
   }
 
   .project-platform {
-    @apply border border-lime-300/30 bg-lime-300/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-lime-200;
+    @apply border border-lime-300/30 bg-lime-300/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-lime-200;
   }
 
   .project-role {
@@ -439,7 +452,7 @@ body {
   position: absolute;
   right: 8%;
   top: 27%;
-  width: min(38vw, 520px);
+  width: min(38vw, 32.5rem);
   aspect-ratio: 1;
   pointer-events: none;
   opacity: 0.94;
@@ -462,11 +475,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 34px;
+  min-height: 2.125rem;
   padding: 0 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #829395;
-  font: 10px/1 'General Sans', sans-serif;
+  font: 0.625rem/1 'General Sans', sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -474,7 +487,7 @@ body {
 .window-dots { display: flex; gap: 5px; }
 .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #9db69b; }
 .system-status { color: #bef264; }
-.system-window_body { padding: 20px 18px; font: 13px/2 'Courier New', monospace; color: #b6c7c2; }
+.system-window_body { padding: 20px 18px; font: 0.8125rem/2 'Courier New', monospace; color: #b6c7c2; }
 .system-line { display: flex; gap: 12px; white-space: pre; }
 .system-line > span { color: #4f686b; user-select: none; }
 .system-line b { color: #c4b5fd; font-weight: 400; }
@@ -526,4 +539,9 @@ body {
 
   .profile-card > div:first-child { height: 250px; }
   .about-card { padding: 1.25rem; }
+}
+
+/* Tall large screens: centre the hero text instead of pinning it to the top. */
+@media (min-width: 1800px) and (min-height: 1150px) {
+  #home .hero-copy { margin-top: auto; margin-bottom: auto; }
 }
